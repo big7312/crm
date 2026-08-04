@@ -1,0 +1,219 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--color-bg-page);
+}
+
+.app-shell-rail {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-6);
+  height: 100vh;
+  border-inline-end: var(--border-width-thin) solid var(--color-border-subtle);
+  padding: var(--space-5) var(--space-4);
+}
+
+.app-shell-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-target-min);
+}
+
+.app-shell-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-bold);
+}
+
+.app-shell-brand-name {
+  font-weight: var(--font-weight-bold);
+}
+
+.app-shell-nav {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.app-shell-nav-item {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-target-min);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.app-shell-nav-item:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.app-shell-nav-item[aria-current="page"] {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: inset 3px 0 0 var(--color-brand-accent);
+}
+
+.app-shell-nav-item-disabled {
+  opacity: 0.72;
+}
+
+.app-shell-nav-token {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-bold);
+}
+
+.app-shell-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell-body {
+  min-width: 0;
+}
+
+.app-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 5.5rem;
+  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
+  background: color-mix(in srgb, var(--color-bg-page), transparent 8%);
+  padding: var(--space-4) var(--space-6);
+}
+
+.app-shell-header h1 {
+  margin: 0;
+  font-size: var(--font-size-700);
+  line-height: var(--line-height-heading);
+}
+
+.app-shell-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.app-shell-session {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-200);
+}
+
+.app-shell-session-label {
+  max-width: 13rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.app-shell-main {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--space-6);
+}
+
+.app-shell-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding-block-end: 4.5rem;
+  }
+
+  .app-shell-rail {
+    display: none;
+  }
+
+  .app-shell-header {
+    align-items: flex-start;
+    flex-direction: column;
+    min-height: auto;
+    padding: var(--space-4);
+  }
+
+  .app-shell-header-tools {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .app-shell-main {
+    padding: var(--space-4);
+  }
+
+  .app-shell-mobile-nav {
+    position: fixed;
+    inset-inline: var(--space-3);
+    inset-block-end: var(--space-3);
+    z-index: var(--z-sticky);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-1);
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-surface-elevated);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-1);
+  }
+
+  .app-shell-mobile-nav .app-shell-nav-item {
+    display: flex;
+    min-height: 3.25rem;
+    flex-direction: column;
+    gap: var(--space-1);
+    justify-content: center;
+    padding: var(--space-1);
+    text-align: center;
+  }
+
+  .app-shell-mobile-nav .app-shell-nav-token {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .app-shell-mobile-nav .app-shell-nav-label {
+    max-width: 100%;
+    font-size: var(--font-size-100);
+  }
+}

@@ -1,0 +1,88 @@
+# Business Events Registry
+
+Event ownership follows domain ownership.
+
+## Campaign / Lead
+
+LeadCreated
+LeadAssigned
+LeadQualified
+LeadDisqualified
+LeadConverted
+LeadQualityChanged
+LeadScoreChanged
+CampaignMemberAdded
+CampaignMemberExcluded
+CampaignMemberQualified
+ConsentGranted
+ConsentRevoked
+BlacklistAdded
+DuplicateDetected
+DuplicateResolved
+
+## Call / Appointment
+
+CallAttemptCreated
+CallInitiated
+CallAnswered
+CallEnded
+CallOutcomeRecorded
+CallbackScheduled
+CallbackCompleted
+AppointmentCreated
+AppointmentConfirmed
+AppointmentCancelled
+AppointmentRescheduled
+AppointmentCompleted
+AppointmentNoShow
+AppointmentOutcomeRecorded
+
+## Territory
+
+AddressAnomalyDetected
+AddressAnomalyResolved
+GeocodingCompleted
+TerritoryCreated
+AgentTerritoryAssigned
+GeographicAssignmentSuggested
+GeographicAssignmentOverridden
+RoutePlanGenerated
+
+## Sales
+
+OpportunityCreated
+OpportunityStageChanged
+OpportunityValueChanged
+OpportunityWon
+OpportunityLost
+QuoteCreated
+QuoteVersionCreated
+QuoteIssued
+QuoteAccepted
+DiscountApprovalRequested
+DiscountApproved
+DiscountRejected
+SalesOrderCreated
+ContractCreated
+ContractActivated
+ContractRenewed
+CommissionCalculated
+
+## Integrations
+
+IntegrationConnected
+IntegrationDisconnected
+IntegrationAuthenticationExpired
+IntegrationSyncStarted
+IntegrationSyncCompleted
+IntegrationSyncFailed
+ExternalRecordLinked
+ReconciliationIssueDetected
+ReconciliationIssueResolved
+
+## Naming rules
+
+- PascalCase
+- past-tense fact where possible
+- no provider name in canonical business event unless event is provider-specific infrastructure
+- event owner controls semantic definition
