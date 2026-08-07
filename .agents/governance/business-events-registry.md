@@ -2,6 +2,27 @@
 
 Event ownership follows domain ownership.
 
+## Organization / Foundation
+
+UserInvited
+InvitationAccepted
+InvitationCancelled
+TenantUserActivated
+TenantUserSuspended
+TenantUserRemoved
+TeamCreated
+TeamUpdated
+TeamArchived
+TeamMembershipChanged
+RoleCreated
+RoleUpdated
+RoleArchived
+RoleAssigned
+PermissionSetCreated
+PermissionSetUpdated
+PermissionSetArchived
+PermissionSetAssigned
+
 ## Campaign / Lead
 
 LeadCreated

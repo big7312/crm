@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Infrastructure\Queue\TenantAwareJobLock;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Audit\DatabaseAuditRecorder;
+use App\Support\Auth\EffectivePermissionResolver;
+use App\Support\Auth\PermissionCatalog;
 use App\Support\Auth\SystemAbility;
 use App\Support\EventLedger\BusinessEventRecorder;
 use App\Support\EventLedger\DatabaseBusinessEventRecorder;
@@ -23,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(TenantContext::class);
+        $this->app->scoped(EffectivePermissionResolver::class);
         $this->app->scoped(AuditRecorder::class, DatabaseAuditRecorder::class);
         $this->app->scoped(BusinessEventRecorder::class, DatabaseBusinessEventRecorder::class);
         $this->app->scoped(TenantAwareJobLock::class);
@@ -49,5 +52,16 @@ class AppServiceProvider extends ServiceProvider
             SystemAbility::VIEW_AUTHENTICATED_USER,
             fn ($user): bool => Gate::forUser($user)->allows(SystemAbility::ACCESS_TENANT),
         );
+
+        foreach (PermissionCatalog::definitions() as $definition) {
+            if (! $definition->isTenantAssignable) {
+                continue;
+            }
+
+            Gate::define(
+                $definition->key,
+                fn ($user): bool => app(EffectivePermissionResolver::class)->userCan($user, $definition->key),
+            );
+        }
     }
 }

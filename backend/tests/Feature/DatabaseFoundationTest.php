@@ -22,6 +22,18 @@ class DatabaseFoundationTest extends TestCase
         $this->assertTrue(Schema::hasTable('failed_jobs'));
     }
 
+    public function test_tenant_user_membership_lifecycle_columns_exist(): void
+    {
+        $this->assertTrue(Schema::hasColumns('tenant_user', [
+            'status',
+            'invited_at',
+            'activated_at',
+            'suspended_at',
+            'removed_at',
+            'last_accessed_at',
+        ]));
+    }
+
     public function test_tenant_and_user_use_uuid_keys(): void
     {
         $tenant = Tenant::create([

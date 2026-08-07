@@ -2,12 +2,11 @@ export type ShellNavItem = {
   id: string;
   label: string;
   href: string;
-  active?: boolean;
   disabled?: boolean;
 };
 
 export const primaryNavigation: ShellNavItem[] = [
-  { id: 'foundation', label: 'Foundation', href: '/', active: true },
+  { id: 'foundation', label: 'Foundation', href: '/' },
   { id: 'today', label: 'Today', href: '/today', disabled: true },
   { id: 'work', label: 'Work', href: '/work', disabled: true },
   { id: 'customers', label: 'Customers', href: '/customers', disabled: true },
@@ -16,7 +15,13 @@ export const primaryNavigation: ShellNavItem[] = [
   { id: 'calendar', label: 'Calendar', href: '/calendar', disabled: true },
   { id: 'map', label: 'Map', href: '/map', disabled: true },
   { id: 'analytics', label: 'Analytics', href: '/analytics', disabled: true },
-  { id: 'admin', label: 'Admin', href: '/admin', disabled: true },
+  { id: 'admin', label: 'Admin', href: '/admin' },
 ];
 
-export const mobileNavigation = primaryNavigation.slice(0, 5);
+export const mobileNavigation = [
+  primaryNavigation[0],
+  primaryNavigation[9],
+  primaryNavigation[1],
+  primaryNavigation[2],
+  primaryNavigation[3],
+];

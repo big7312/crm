@@ -4,6 +4,8 @@ F1 creates the organizational security foundation: Tenants, Users, Teams and Per
 
 F1 must not implement CRM business domains such as Leads, Contacts, Accounts, Campaigns, Appointments, Opportunities, Quotes or Contracts.
 
+The architecture baseline for this phase is documented in [F1 Architecture Baseline](f1-architecture-baseline.md). Implementation tasks must follow that baseline unless a later F1 task explicitly updates it with a documented architectural decision.
+
 ## Phase Goal
 
 Create the foundation that allows two tenants to exist with complete data isolation, tenant-aware user administration and server-side permission enforcement.
@@ -435,6 +437,10 @@ Completion:
 
 - Admin API supports the minimum F1 management surfaces.
 
+Status:
+
+- Completed as read-only REST foundation in [F1 Admin REST API Foundation](f1-admin-rest-api-foundation.md).
+
 ### F1.7 - Invitation Flow Foundation
 
 Objective:
@@ -476,7 +482,11 @@ Documentation:
 
 Completion:
 
-- Invitation lifecycle works with tenant isolation and audit.
+- Invitation lifecycle works with tenant isolation; audit and Business Event Ledger integration are completed in F1.12.
+
+Status:
+
+- Completed as backend invitation lifecycle foundation in [F1 Invitation Flow Foundation](f1-invitation-flow-foundation.md).
 
 ### F1.8 - Admin Workspace Shell
 
@@ -518,6 +528,10 @@ Documentation:
 Completion:
 
 - Admin workspace foundation is visible and permission-aware.
+
+Status:
+
+- Completed as frontend shell foundation in [F1 Admin Workspace Shell](f1-admin-workspace-shell.md).
 
 ### F1.9 - Users UI
 
@@ -561,6 +575,10 @@ Completion:
 
 - Admin can inspect tenant users and initiate implemented user actions.
 
+Status:
+
+- Completed as tenant user list and invitation entry point in [F1 Users UI](f1-users-ui.md).
+
 ### F1.10 - Teams UI
 
 Objective:
@@ -600,6 +618,10 @@ Documentation:
 Completion:
 
 - Admin can manage basic tenant teams.
+
+Status:
+
+- Completed as tenant team list, create, update and archive UI in [F1 Teams UI](f1-teams-ui.md).
 
 ### F1.11 - Roles and Permission Sets UI
 
@@ -646,6 +668,10 @@ Completion:
 
 - Admin can manage F1 roles within protected permission boundaries.
 
+Status:
+
+- Completed as tenant roles and permission sets UI in [F1 Roles and Permission Sets UI](f1-roles-permission-sets-ui.md).
+
 ### F1.12 - Audit and Business Events for Organization Changes
 
 Objective:
@@ -688,6 +714,10 @@ Completion:
 
 - F1 changes produce audit and ledger facts.
 
+Status:
+
+- Completed as organization audit and Business Event Ledger integration in [F1 Audit and Business Events for Organization Changes](f1-audit-business-events-organization-changes.md).
+
 ### F1.13 - F1 Acceptance Gate
 
 Objective:
@@ -729,6 +759,10 @@ Documentation:
 Completion:
 
 - F1 accepted or returned with blocking findings.
+
+Status:
+
+- Completed and accepted in [F1 Acceptance Report](f1-acceptance-report.md).
 
 ## F1 Acceptance Criteria
 

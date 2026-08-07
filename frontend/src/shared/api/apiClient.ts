@@ -33,6 +33,25 @@ class ApiClient {
     });
   }
 
+  patch<TResponse, TBody = unknown>(
+    path: string,
+    body?: TBody,
+    options: RequestOptions = {},
+  ): Promise<TResponse> {
+    return this.request<TResponse>(path, {
+      ...options,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      method: 'PATCH',
+    });
+  }
+
+  delete<TResponse>(path: string, options: RequestOptions = {}): Promise<TResponse> {
+    return this.request<TResponse>(path, {
+      ...options,
+      method: 'DELETE',
+    });
+  }
+
   async request<TResponse>(path: string, options: RequestOptions = {}): Promise<TResponse> {
     const { skipTenantHeader = false, ...requestOptions } = options;
     const tenantId = this.tenantIdProvider();

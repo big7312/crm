@@ -54,13 +54,54 @@ class User extends Authenticatable
      */
     public function tenants(): BelongsToMany
     {
-        return $this->belongsToMany(Tenant::class)->withTimestamps();
+        return $this->belongsToMany(Tenant::class)
+            ->using(TenantMembership::class)
+            ->withPivot([
+                'status',
+                'invited_at',
+                'activated_at',
+                'suspended_at',
+                'removed_at',
+                'last_accessed_at',
+            ])
+            ->withTimestamps();
+    }
+
+    /**
+     * @return BelongsToMany<Tenant, $this>
+     */
+    public function activeTenants(): BelongsToMany
+    {
+        return $this->tenants()
+            ->wherePivot('status', TenantMembership::STATUS_ACTIVE)
+            ->wherePivotNull('suspended_at')
+            ->wherePivotNull('removed_at');
+    }
+
+    /**
+     * @return BelongsToMany<Team, $this>
+     */
+    public function teams(): BelongsToMany
+    {
+        return $this->belongsToMany(Team::class)
+            ->withPivot(['tenant_id', 'status'])
+            ->withTimestamps();
+    }
+
+    /**
+     * @return BelongsToMany<Role, $this>
+     */
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class, 'tenant_user_roles')
+            ->withPivot(['tenant_id'])
+            ->withTimestamps();
     }
 
     public function belongsToTenant(Tenant|string $tenant): bool
     {
         $tenantId = $tenant instanceof Tenant ? $tenant->getKey() : $tenant;
 
-        return $this->tenants()->whereKey($tenantId)->exists();
+        return $this->activeTenants()->whereKey($tenantId)->exists();
     }
 }

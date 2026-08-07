@@ -12,8 +12,11 @@ type AppShellProps = {
 
 export function AppShell({ children }: AppShellProps) {
   const auth = useAuth();
+  const currentPath = window.location.pathname;
   const authLabel = auth.status === 'authenticated' ? auth.user?.name : 'Sessione ospite';
   const authBadge = auth.isLoading ? 'Verifica' : auth.status === 'authenticated' ? 'Autenticato' : 'Non autenticato';
+  const heading = currentPath.startsWith('/admin') ? 'Admin workspace' : 'Workspace foundation';
+  const eyebrow = currentPath.startsWith('/admin') ? 'Administration shell' : 'Application shell';
 
   return (
     <div className="app-shell">
@@ -27,7 +30,7 @@ export function AppShell({ children }: AppShellProps) {
         </div>
         <nav className="app-shell-nav" aria-label="Workspace areas">
           {primaryNavigation.map((item) => (
-            <ShellNavLink item={item} key={item.id} />
+            <ShellNavLink currentPath={currentPath} item={item} key={item.id} />
           ))}
         </nav>
       </aside>
@@ -35,8 +38,8 @@ export function AppShell({ children }: AppShellProps) {
       <div className="app-shell-body">
         <header className="app-shell-header">
           <div>
-            <p className="eyebrow">Application shell</p>
-            <h1>Workspace foundation</h1>
+            <p className="eyebrow">{eyebrow}</p>
+            <h1>{heading}</h1>
           </div>
           <div className="app-shell-header-tools">
             <div className="app-shell-session" aria-live="polite">
@@ -61,17 +64,25 @@ export function AppShell({ children }: AppShellProps) {
           {children}
         </main>
       </div>
-
       <nav className="app-shell-mobile-nav" aria-label="Mobile workspace areas">
         {mobileNavigation.map((item) => (
-          <ShellNavLink compact item={item} key={item.id} />
+          <ShellNavLink compact currentPath={currentPath} item={item} key={item.id} />
         ))}
       </nav>
     </div>
   );
 }
 
-function ShellNavLink({ compact = false, item }: { compact?: boolean; item: ShellNavItem }) {
+function ShellNavLink({
+  compact = false,
+  currentPath = window.location.pathname,
+  item,
+}: {
+  compact?: boolean;
+  currentPath?: string;
+  item: ShellNavItem;
+}) {
+  const isActive = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
   const content = (
     <>
       <span className="app-shell-nav-token" aria-hidden="true">
@@ -91,7 +102,7 @@ function ShellNavLink({ compact = false, item }: { compact?: boolean; item: Shel
   }
 
   return (
-    <a aria-current={item.active ? 'page' : undefined} className="app-shell-nav-item" href={item.href}>
+    <a aria-current={isActive ? 'page' : undefined} className="app-shell-nav-item" href={item.href}>
       {content}
     </a>
   );

@@ -1,10 +1,26 @@
+import { AdminRolesPage } from './routes/AdminRolesPage';
+import { AdminTeamsPage } from './routes/AdminTeamsPage';
+import { AdminUsersPage } from './routes/AdminUsersPage';
+import { AdminWorkspacePage } from './routes/AdminWorkspacePage';
 import { FoundationPage } from './routes/FoundationPage';
 import { AppShell } from './shell/AppShell';
 
 export function AppRouter() {
+  const path = window.location.pathname;
+
   return (
     <AppShell>
-      <FoundationPage />
+      {path.startsWith('/admin/users') ? (
+        <AdminUsersPage />
+      ) : path.startsWith('/admin/teams') ? (
+        <AdminTeamsPage />
+      ) : path.startsWith('/admin/roles') ? (
+        <AdminRolesPage />
+      ) : path.startsWith('/admin') ? (
+        <AdminWorkspacePage />
+      ) : (
+        <FoundationPage />
+      )}
     </AppShell>
   );
 }

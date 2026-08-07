@@ -21,9 +21,9 @@ F0 establishes the server-side tenant context primitives that future domains mus
 
 ## Current Resolution Strategy
 
-`TenantResolver` currently resolves the first tenant associated with the authenticated user.
+`TenantResolver` resolves the requested `X-Tenant-ID` only when the authenticated user has an active membership for that tenant.
 
-This is intentionally minimal. F1 will expand tenants, users, teams, roles and permissions.
+When no tenant header is provided, it resolves the first active tenant for the user. Suspended, removed and invitation-only memberships do not grant tenant access.
 
 ## Tenant-Scoped Models
 
@@ -45,12 +45,13 @@ Current tests verify:
 - tenant-scoped queries fail without context;
 - tenant-scoped queries return only active tenant records;
 - payload `tenant_id` cannot override context.
+- inactive tenant memberships do not resolve tenant context or pass tenant access checks.
 
 ## Out of Scope
 
 Do not implement full tenant administration in F0.
 
-The following belong to F1:
+The following belong to later F1 tasks:
 
 - user invitation flow;
 - team hierarchy;

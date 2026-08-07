@@ -16,6 +16,7 @@ describe('AppShell', () => {
     expect(desktopNav).toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveTextContent('Shell content');
     expect(within(desktopNav).getByRole('link', { name: /Foundation/i })).toHaveAttribute('aria-current', 'page');
+    expect(within(desktopNav).getByRole('link', { name: /Admin/i })).toHaveAttribute('href', '/admin');
   });
 
   it('keeps future navigation and global actions disabled', () => {
