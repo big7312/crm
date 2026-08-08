@@ -13,4 +13,6 @@ final class ApiErrorCode
     public const SERVER_ERROR = 'SERVER_ERROR';
 
     public const VALIDATION_FAILED = 'VALIDATION_FAILED';
+
+    public const CONFIGURATION_CONFLICT = 'CONFIGURATION_CONFLICT';
 }

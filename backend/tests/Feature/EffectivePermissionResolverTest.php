@@ -51,6 +51,18 @@ class EffectivePermissionResolverTest extends TestCase
         $this->assertTrue(Gate::forUser($user)->allows(SystemAbility::VIEW_USERS));
     }
 
+    public function test_configuration_permission_assignment_grants_effective_permission(): void
+    {
+        [$tenant, $user] = $this->createTenantUser('configuration-permission-tenant');
+
+        app(TenantContext::class)->setTenant($tenant);
+
+        $this->assignPermissionToUser($tenant, $user, SystemAbility::PUBLISH_CONFIGURATION);
+
+        $this->assertTrue(app(EffectivePermissionResolver::class)->userCan($user, SystemAbility::PUBLISH_CONFIGURATION));
+        $this->assertTrue(Gate::forUser($user)->allows(SystemAbility::PUBLISH_CONFIGURATION));
+    }
+
     public function test_revoked_permission_denies_effective_permission(): void
     {
         [$tenant, $user] = $this->createTenantUser();

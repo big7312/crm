@@ -1,5 +1,6 @@
 <?php
 
+use App\Interfaces\Http\Controllers\Admin\AdminConfigurationController;
 use App\Interfaces\Http\Controllers\Admin\AdminInvitationsController;
 use App\Interfaces\Http\Controllers\Admin\AdminPermissionsController;
 use App\Interfaces\Http\Controllers\Admin\AdminPermissionSetsController;
@@ -9,6 +10,7 @@ use App\Interfaces\Http\Controllers\Admin\AdminUsersController;
 use App\Interfaces\Http\Controllers\Admin\TenantAdminController;
 use App\Interfaces\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Interfaces\Http\Controllers\Auth\InvitationAcceptanceController;
+use App\Interfaces\Http\Controllers\Runtime\RuntimeMetadataController;
 use App\Support\Auth\SystemAbility;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -67,6 +69,19 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
     Route::post('/invitations/accept', [InvitationAcceptanceController::class, 'store'])
         ->middleware('web')
         ->name('api.v1.invitations.accept');
+
+    Route::prefix('runtime')
+        ->middleware([
+            'auth:sanctum',
+            'tenant.context',
+            'tenant.member',
+            'can:'.SystemAbility::ACCESS_TENANT,
+        ])
+        ->group(function (): void {
+            Route::get('/metadata/{moduleKey}', [RuntimeMetadataController::class, 'show'])
+                ->where('moduleKey', '[a-z][a-z0-9_]*')
+                ->name('api.v1.runtime.metadata.show');
+        });
 
     Route::prefix('admin')
         ->middleware([
@@ -146,5 +161,59 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
             Route::delete('/invitations/{invitationId}', [AdminInvitationsController::class, 'destroy'])
                 ->middleware('can:'.SystemAbility::MANAGE_INVITATIONS)
                 ->name('api.v1.admin.invitations.destroy');
+
+            Route::prefix('configuration')->group(function (): void {
+                Route::get('/summary', [AdminConfigurationController::class, 'summary'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.summary');
+
+                Route::get('/modules', [AdminConfigurationController::class, 'modules'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.modules');
+
+                Route::get('/fields', [AdminConfigurationController::class, 'fields'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.fields');
+
+                Route::get('/layouts', [AdminConfigurationController::class, 'layouts'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.layouts');
+
+                Route::get('/list-views', [AdminConfigurationController::class, 'listViews'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.list-views');
+
+                Route::get('/field-types', [AdminConfigurationController::class, 'fieldTypes'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.field-types');
+
+                Route::post('/fields/drafts', [AdminConfigurationController::class, 'storeCustomFieldDraft'])
+                    ->middleware('can:'.SystemAbility::EDIT_CONFIGURATION_DRAFTS)
+                    ->name('api.v1.admin.configuration.fields.drafts.store');
+
+                Route::get('/publish-runs', [AdminConfigurationController::class, 'publishRuns'])
+                    ->middleware('can:'.SystemAbility::VIEW_CONFIGURATION_HISTORY)
+                    ->name('api.v1.admin.configuration.publish-runs');
+
+                Route::post('/drafts', [AdminConfigurationController::class, 'storeDraft'])
+                    ->middleware('can:'.SystemAbility::EDIT_CONFIGURATION_DRAFTS)
+                    ->name('api.v1.admin.configuration.drafts.store');
+
+                Route::patch('/drafts/{versionId}', [AdminConfigurationController::class, 'updateDraft'])
+                    ->middleware('can:'.SystemAbility::EDIT_CONFIGURATION_DRAFTS)
+                    ->name('api.v1.admin.configuration.drafts.update');
+
+                Route::post('/drafts/{versionId}/validate', [AdminConfigurationController::class, 'validateDraft'])
+                    ->middleware('can:'.SystemAbility::VALIDATE_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.drafts.validate');
+
+                Route::post('/drafts/{versionId}/impact', [AdminConfigurationController::class, 'impact'])
+                    ->middleware('can:'.SystemAbility::ANALYZE_CONFIGURATION_IMPACT)
+                    ->name('api.v1.admin.configuration.drafts.impact');
+
+                Route::post('/drafts/{versionId}/publish', [AdminConfigurationController::class, 'publish'])
+                    ->middleware('can:'.SystemAbility::PUBLISH_CONFIGURATION)
+                    ->name('api.v1.admin.configuration.drafts.publish');
+            });
         });
 });

@@ -23,6 +23,14 @@ PermissionSetUpdated
 PermissionSetArchived
 PermissionSetAssigned
 
+## Configuration
+
+ConfigurationDraftCreated
+ConfigurationDraftUpdated
+ConfigurationDraftValidated
+ConfigurationPublishBlocked
+ConfigurationPublished
+
 ## Campaign / Lead
 
 LeadCreated

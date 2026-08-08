@@ -1,4 +1,5 @@
 import { AdminRolesPage } from './routes/AdminRolesPage';
+import { AdminConfigurationPage } from './routes/AdminConfigurationPage';
 import { AdminTeamsPage } from './routes/AdminTeamsPage';
 import { AdminUsersPage } from './routes/AdminUsersPage';
 import { AdminWorkspacePage } from './routes/AdminWorkspacePage';
@@ -12,6 +13,8 @@ export function AppRouter() {
     <AppShell>
       {path.startsWith('/admin/users') ? (
         <AdminUsersPage />
+      ) : path.startsWith('/admin/configuration') ? (
+        <AdminConfigurationPage />
       ) : path.startsWith('/admin/teams') ? (
         <AdminTeamsPage />
       ) : path.startsWith('/admin/roles') ? (

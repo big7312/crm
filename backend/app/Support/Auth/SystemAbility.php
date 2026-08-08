@@ -35,4 +35,18 @@ final class SystemAbility
     public const VIEW_INVITATIONS = 'admin.invitations.view';
 
     public const MANAGE_INVITATIONS = 'admin.invitations.manage';
+
+    public const VIEW_CONFIGURATION = 'admin.configuration.view';
+
+    public const EDIT_CONFIGURATION_DRAFTS = 'admin.configuration.drafts.edit';
+
+    public const VALIDATE_CONFIGURATION = 'admin.configuration.validate';
+
+    public const ANALYZE_CONFIGURATION_IMPACT = 'admin.configuration.impact.analyze';
+
+    public const PUBLISH_CONFIGURATION = 'admin.configuration.publish';
+
+    public const ARCHIVE_CONFIGURATION = 'admin.configuration.archive';
+
+    public const VIEW_CONFIGURATION_HISTORY = 'admin.configuration.history.view';
 }

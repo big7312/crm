@@ -46,6 +46,24 @@ System-managed roles and permission sets are visible but cannot be edited from t
 
 The full Invitations management screen is introduced in a later F1 step.
 
+The Configuration workspace shell is available at:
+
+```text
+/admin/configuration
+```
+
+It shows configuration summary metrics, module targets, custom field metadata and recent publish activity when the signed-in user has the required configuration permissions.
+
+Administrators with configuration draft permissions can create a custom field draft from the guided builder. The builder asks for module target, API name, label, type, sensitivity, runtime flags and governed options when the field type supports them.
+
+After the draft is created, the page can run validation, impact analysis and publish through the server-side configuration lifecycle.
+
+The Configuration workspace also shows a read-only preview of layout and list view metadata when those definitions exist.
+
+Configuration draft, validation and publish changes are recorded in the audit foundation and Business Event Ledger. A dedicated audit viewer is not available yet.
+
+Editing existing custom fields and advanced migration flows are not available yet.
+
 No screenshots are included yet. Documentation images must come from stable implemented UI only.
 
 ## Future Content

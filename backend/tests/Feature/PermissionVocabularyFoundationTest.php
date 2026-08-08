@@ -15,7 +15,7 @@ class PermissionVocabularyFoundationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_f1_permission_catalog_contains_only_known_foundation_keys(): void
+    public function test_permission_catalog_contains_only_known_foundation_keys(): void
     {
         $this->assertSame([
             SystemAbility::ACCESS_TENANT,
@@ -34,6 +34,13 @@ class PermissionVocabularyFoundationTest extends TestCase
             SystemAbility::MANAGE_PERMISSION_SETS,
             SystemAbility::VIEW_INVITATIONS,
             SystemAbility::MANAGE_INVITATIONS,
+            SystemAbility::VIEW_CONFIGURATION,
+            SystemAbility::EDIT_CONFIGURATION_DRAFTS,
+            SystemAbility::VALIDATE_CONFIGURATION,
+            SystemAbility::ANALYZE_CONFIGURATION_IMPACT,
+            SystemAbility::PUBLISH_CONFIGURATION,
+            SystemAbility::ARCHIVE_CONFIGURATION,
+            SystemAbility::VIEW_CONFIGURATION_HISTORY,
         ], PermissionCatalog::keys());
     }
 
@@ -50,6 +57,19 @@ class PermissionVocabularyFoundationTest extends TestCase
         $this->assertTrue($permission->is_platform_protected);
         $this->assertTrue($permission->is_tenant_assignable);
         $this->assertSame('users', $permission->category);
+    }
+
+    public function test_f2_configuration_permissions_are_platform_protected_and_tenant_assignable(): void
+    {
+        app(SystemPermissionSynchronizer::class)->sync();
+
+        $permission = Permission::query()
+            ->where('key', SystemAbility::PUBLISH_CONFIGURATION)
+            ->sole();
+
+        $this->assertTrue($permission->is_platform_protected);
+        $this->assertTrue($permission->is_tenant_assignable);
+        $this->assertSame('configuration', $permission->category);
     }
 
     public function test_internal_platform_abilities_are_not_tenant_assignable(): void

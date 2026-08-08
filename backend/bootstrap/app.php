@@ -5,6 +5,7 @@ use App\Http\Middleware\EnsureTenantMembership;
 use App\Http\Middleware\ResolveTenantContext;
 use App\Support\Api\ApiErrorCode;
 use App\Support\Api\ApiErrorResponse;
+use App\Support\Configuration\ConfigurationLifecycleException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -68,6 +69,19 @@ return Application::configure(basePath: dirname(__DIR__))
                 403,
                 ApiErrorCode::AUTHORIZATION_DENIED,
                 'This action is not authorized.',
+            );
+        });
+
+        $exceptions->render(function (ConfigurationLifecycleException $exception, $request) {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            return ApiErrorResponse::make(
+                $request,
+                409,
+                ApiErrorCode::CONFIGURATION_CONFLICT,
+                $exception->getMessage(),
             );
         });
 

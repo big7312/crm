@@ -68,4 +68,20 @@ class Tenant extends Model
     {
         return $this->hasMany(Invitation::class);
     }
+
+    /**
+     * @return HasMany<ConfigurableModule, $this>
+     */
+    public function configurableModules(): HasMany
+    {
+        return $this->hasMany(ConfigurableModule::class);
+    }
+
+    /**
+     * @return HasMany<CustomFieldDefinition, $this>
+     */
+    public function customFieldDefinitions(): HasMany
+    {
+        return $this->hasMany(CustomFieldDefinition::class);
+    }
 }

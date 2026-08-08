@@ -10,6 +10,12 @@ import { Cluster, Stack, Surface } from '../../shared/ui/Layout';
 
 const adminAreas = [
   {
+    href: '/admin/configuration',
+    label: 'Configuration',
+    readiness: 'F2.13',
+    summary: 'Inspect configuration readiness, module targets, custom fields and publish activity.',
+  },
+  {
     href: '/admin/users',
     label: 'Users',
     readiness: 'F1.9',
